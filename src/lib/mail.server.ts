@@ -1,7 +1,7 @@
 // Zentrale Stelle für den E-Mail-Versand der Website.
 // Versand per SMTP über das eigene Postfach (Port 465, SSL).
 // Einstellungen: SMTP_HOST, SMTP_USER, SMTP_PASSWORD (siehe .env.example).
-import { WorkerMailer } from "worker-mailer";
+import nodemailer from "nodemailer";
 
 const ABSENDER_NAME = "Wirbelwind";
 
@@ -21,24 +21,24 @@ export async function sendeMail(nachricht: MailNachricht): Promise<void> {
     throw new Error("E-Mail-Versand ist nicht konfiguriert (SMTP_HOST, SMTP_USER, SMTP_PASSWORD).");
   }
 
-  const mailer = await WorkerMailer.connect({
+  const transporter = nodemailer.createTransport({
     host,
     port: 465,
     secure: true,
-    authType: "plain",
-    credentials: { username: user, password },
+    auth: { user, pass: password },
   });
 
-  try {
-    await mailer.send({
-      from: { name: ABSENDER_NAME, email: user },
-      to: nachricht.to,
-      subject: nachricht.subject,
-      text: nachricht.text,
-      ...(nachricht.html ? { html: nachricht.html } : {}),
-      ...(nachricht.replyTo ? { reply: nachricht.replyTo } : {}),
-    });
-  } finally {
-    await mailer.close().catch(() => {});
-  }
+  const replyTo =
+    typeof nachricht.replyTo === "object"
+      ? { name: nachricht.replyTo.name ?? "", address: nachricht.replyTo.email }
+      : nachricht.replyTo;
+
+  await transporter.sendMail({
+    from: { name: ABSENDER_NAME, address: user },
+    to: nachricht.to,
+    subject: nachricht.subject,
+    text: nachricht.text,
+    ...(nachricht.html ? { html: nachricht.html } : {}),
+    ...(replyTo ? { replyTo } : {}),
+  });
 }
