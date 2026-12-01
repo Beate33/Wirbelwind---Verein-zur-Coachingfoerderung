@@ -3,7 +3,6 @@ import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
 
-const GATEWAY_URL = "https://connector-gateway.lovable.dev/google_mail/gmail/v1";
 const EMPFAENGER = "post@wirbelwind-verein.de";
 
 const schema = z.object({
@@ -75,30 +74,9 @@ const mitgliedsantragSchema = z
     }
   });
 
-function base64url(text: string): string {
-  const bytes = new TextEncoder().encode(text);
-  let bin = "";
-  for (const b of bytes) bin += String.fromCharCode(b);
-  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
-
-function mimeHeader(value: string): string {
-  if (/^[\x00-\x7F]*$/.test(value)) return value;
-  const bytes = new TextEncoder().encode(value);
-  let bin = "";
-  for (const b of bytes) bin += String.fromCharCode(b);
-  return `=?UTF-8?B?${btoa(bin)}?=`;
-}
-
 export const sendeAufnahmeBenachrichtigung = createServerFn({ method: "POST" })
   .inputValidator((data) => schema.parse(data))
   .handler(async ({ data }) => {
-    const lovableKey = process.env["LOVABLE_API_KEY"];
-    const gmailKey = process.env["GOOGLE_MAIL_API_KEY"];
-    if (!lovableKey || !gmailKey) {
-      throw new Error("E-Mail-Versand ist nicht konfiguriert.");
-    }
-
     const text = [
       data.einleitung,
       "",
@@ -107,33 +85,13 @@ export const sendeAufnahmeBenachrichtigung = createServerFn({ method: "POST" })
       "— Diese Benachrichtigung wurde automatisch von der Wirbelwind-Website gesendet.",
     ].join("\r\n");
 
-    const raw = base64url(
-      [
-        `To: ${EMPFAENGER}`,
-        `Subject: ${mimeHeader(data.betreff)}`,
-        `Reply-To: ${data.absenderName} <${data.absenderEmail}>`,
-        "MIME-Version: 1.0",
-        'Content-Type: text/plain; charset="UTF-8"',
-        "",
-        text,
-      ].join("\r\n"),
-    );
-
-    const response = await fetch(`${GATEWAY_URL}/users/me/messages/send`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${lovableKey}`,
-        "X-Connection-Api-Key": gmailKey,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ raw }),
+    const { sendeMail } = await import("@/lib/mail.server");
+    await sendeMail({
+      to: EMPFAENGER,
+      subject: data.betreff,
+      text,
+      replyTo: `${data.absenderName} <${data.absenderEmail}>`,
     });
-
-    if (!response.ok) {
-      const fehlertext = await response.text();
-      console.error(`Gmail-Versand fehlgeschlagen [${response.status}]: ${fehlertext}`);
-      throw new Error(`Benachrichtigung konnte nicht gesendet werden [${response.status}]`);
-    }
 
     return { gesendet: true };
   });

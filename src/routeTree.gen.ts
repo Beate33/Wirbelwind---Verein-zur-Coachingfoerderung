@@ -28,7 +28,6 @@ import { Route as AuthenticatedVerwaltungDokumenteRouteImport } from './routes/_
 import { Route as AuthenticatedVerwaltungEinstellungenRouteImport } from './routes/_authenticated/verwaltung.einstellungen'
 import { Route as AuthenticatedVerwaltungFoerderantraegeRouteImport } from './routes/_authenticated/verwaltung.foerderantraege'
 import { Route as AuthenticatedVerwaltungMitgliederRouteImport } from './routes/_authenticated/verwaltung.mitglieder'
-import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -129,12 +128,6 @@ const AuthenticatedVerwaltungMitgliederRoute =
     path: '/mitglieder',
     getParentRoute: () => AuthenticatedVerwaltungRoute,
   } as any)
-const LovableEmailTransactionalPreviewRoute =
-  LovableEmailTransactionalPreviewRouteImport.update({
-    id: '/lovable/email/transactional/preview',
-    path: '/lovable/email/transactional/preview',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -155,7 +148,6 @@ export interface FileRoutesByFullPath {
   '/verwaltung/foerderantraege': typeof AuthenticatedVerwaltungFoerderantraegeRoute
   '/verwaltung/mitglieder': typeof AuthenticatedVerwaltungMitgliederRoute
   '/verwaltung/': typeof AuthenticatedVerwaltungIndexRoute
-  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -175,7 +167,6 @@ export interface FileRoutesByTo {
   '/verwaltung/foerderantraege': typeof AuthenticatedVerwaltungFoerderantraegeRoute
   '/verwaltung/mitglieder': typeof AuthenticatedVerwaltungMitgliederRoute
   '/verwaltung': typeof AuthenticatedVerwaltungIndexRoute
-  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -198,7 +189,6 @@ export interface FileRoutesById {
   '/_authenticated/verwaltung/foerderantraege': typeof AuthenticatedVerwaltungFoerderantraegeRoute
   '/_authenticated/verwaltung/mitglieder': typeof AuthenticatedVerwaltungMitgliederRoute
   '/_authenticated/verwaltung/': typeof AuthenticatedVerwaltungIndexRoute
-  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -221,7 +211,6 @@ export interface FileRouteTypes {
     | '/verwaltung/foerderantraege'
     | '/verwaltung/mitglieder'
     | '/verwaltung/'
-    | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -241,7 +230,6 @@ export interface FileRouteTypes {
     | '/verwaltung/foerderantraege'
     | '/verwaltung/mitglieder'
     | '/verwaltung'
-    | '/lovable/email/transactional/preview'
   id:
     | '__root__'
     | '/'
@@ -263,7 +251,6 @@ export interface FileRouteTypes {
     | '/_authenticated/verwaltung/foerderantraege'
     | '/_authenticated/verwaltung/mitglieder'
     | '/_authenticated/verwaltung/'
-    | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -279,7 +266,6 @@ export interface RootRouteChildren {
   MaterialRoute: typeof MaterialRoute
   MitgliedWerdenRoute: typeof MitgliedWerdenRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -417,13 +403,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVerwaltungMitgliederRouteImport
       parentRoute: typeof AuthenticatedVerwaltungRoute
     }
-    '/lovable/email/transactional/preview': {
-      id: '/lovable/email/transactional/preview'
-      path: '/lovable/email/transactional/preview'
-      fullPath: '/lovable/email/transactional/preview'
-      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -479,7 +458,6 @@ const rootRouteChildren: RootRouteChildren = {
   MaterialRoute: MaterialRoute,
   MitgliedWerdenRoute: MitgliedWerdenRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -29,10 +29,9 @@ export const sendeCoachAnfrage = createServerFn({ method: "POST" })
     const coach = coaches[0]!;
     const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
     const td = { coachName: coach.vorname, name: data.name, email: data.email, telefon: data.telefon, nachricht: data.nachricht };
-    const key = `${coach.id}-${data.email}-${data.nachricht.length}-${Math.floor(Date.now() / 60000)}`;
     try {
-      await sendTemplateEmail("coach-kontaktanfrage", coach.email, { templateData: td, replyTo: data.email, idempotencyKey: `coach-${key}` });
-      await sendTemplateEmail("coach-kontaktanfrage", "post@wirbelwind-verein.de", { templateData: { ...td, anVerein: true }, replyTo: data.email, idempotencyKey: `verein-${key}` }).catch((e) => console.error(e));
+      await sendTemplateEmail("coach-kontaktanfrage", coach.email, { templateData: td, replyTo: data.email });
+      await sendTemplateEmail("coach-kontaktanfrage", "post@wirbelwind-verein.de", { templateData: { ...td, anVerein: true }, replyTo: data.email }).catch((e) => console.error(e));
     } catch (e) {
       console.error("Coach-Anfrage fehlgeschlagen", e);
       return { ok: false as const, fehler: "Die Anfrage konnte gerade nicht gesendet werden. Bitte versuche es später erneut." };
