@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { sendeCoachAnfrage } from "@/lib/coach-kontakt.functions";
 import type { Coach } from "@/data/coaches";
@@ -8,7 +7,7 @@ import type { Coach } from "@/data/coaches";
 const feld = "mt-1 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm";
 
 export function CoachAnfrageDialog({ coach, onClose }: { coach: Coach | null; onClose: () => void }) {
-  const senden = useServerFn(sendeCoachAnfrage);
+  const senden = sendeCoachAnfrage;
   const [status, setStatus] = useState<"offen" | "sendet" | "fertig">("offen");
   const [fehler, setFehler] = useState<string | null>(null);
 

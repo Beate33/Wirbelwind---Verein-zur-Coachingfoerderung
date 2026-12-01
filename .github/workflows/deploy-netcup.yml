@@ -1,0 +1,56 @@
+# Baut Wirbelwind als reine Webseite und lädt sie per FTP zu Netcup.
+# Benötigte Secrets im Repo (Settings → Secrets and variables → Actions):
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, FTP_SERVER_DIR (Ordner der Domain, endet mit /)
+#   SMTP_HOST, SMTP_USER, SMTP_PASSWORD           (Postfach post@wirbelwind-verein.de, Port 465/SSL)
+#   SUPABASE_SERVICE_ROLE_KEY                      (Supabase → Project Settings → API Keys → Secret key)
+name: Deploy zu Netcup
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-netcup-wirbelwind
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Abhängigkeiten installieren
+        run: bun install
+
+      - name: Seite bauen
+        run: bun run build
+
+      - name: Einstellungen für die Mail-Dateien anlegen
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          SUPABASE_URL=$(grep '^VITE_SUPABASE_URL=' .env.production | cut -d= -f2-)
+          export SUPABASE_URL
+          php -r 'file_put_contents("dist/api/_config.php", "<?php\nreturn " . var_export([
+            "SMTP_HOST" => getenv("SMTP_HOST"), "SMTP_PORT" => 465,
+            "SMTP_USER" => getenv("SMTP_USER"), "SMTP_PASSWORD" => getenv("SMTP_PASSWORD"),
+            "SUPABASE_URL" => getenv("SUPABASE_URL"), "SUPABASE_SERVICE_ROLE_KEY" => getenv("SUPABASE_SERVICE_ROLE_KEY"),
+          ], true) . ";\n");'
+
+      - name: Zu Netcup hochladen
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}

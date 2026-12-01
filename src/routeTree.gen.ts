@@ -20,7 +20,6 @@ import { Route as ImpressumRouteImport } from './routes/impressum'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MaterialRouteImport } from './routes/material'
 import { Route as MitgliedWerdenRouteImport } from './routes/mitglied-werden'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedCoachRouteImport } from './routes/_authenticated/coach'
 import { Route as AuthenticatedVerwaltungRouteImport } from './routes/_authenticated/verwaltung'
 import { Route as AuthenticatedVerwaltungIndexRouteImport } from './routes/_authenticated/verwaltung.index'
@@ -83,11 +82,6 @@ const MitgliedWerdenRoute = MitgliedWerdenRouteImport.update({
   path: '/mitglied-werden',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthenticatedCoachRoute = AuthenticatedCoachRouteImport.update({
   id: '/coach',
   path: '/coach',
@@ -140,7 +134,6 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/material': typeof MaterialRoute
   '/mitglied-werden': typeof MitgliedWerdenRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/coach': typeof AuthenticatedCoachRoute
   '/verwaltung': typeof AuthenticatedVerwaltungRouteWithChildren
   '/verwaltung/dokumente': typeof AuthenticatedVerwaltungDokumenteRoute
@@ -160,7 +153,6 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/material': typeof MaterialRoute
   '/mitglied-werden': typeof MitgliedWerdenRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/coach': typeof AuthenticatedCoachRoute
   '/verwaltung/dokumente': typeof AuthenticatedVerwaltungDokumenteRoute
   '/verwaltung/einstellungen': typeof AuthenticatedVerwaltungEinstellungenRoute
@@ -181,7 +173,6 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/material': typeof MaterialRoute
   '/mitglied-werden': typeof MitgliedWerdenRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/coach': typeof AuthenticatedCoachRoute
   '/_authenticated/verwaltung': typeof AuthenticatedVerwaltungRouteWithChildren
   '/_authenticated/verwaltung/dokumente': typeof AuthenticatedVerwaltungDokumenteRoute
@@ -203,7 +194,6 @@ export interface FileRouteTypes {
     | '/login'
     | '/material'
     | '/mitglied-werden'
-    | '/sitemap.xml'
     | '/coach'
     | '/verwaltung'
     | '/verwaltung/dokumente'
@@ -223,7 +213,6 @@ export interface FileRouteTypes {
     | '/login'
     | '/material'
     | '/mitglied-werden'
-    | '/sitemap.xml'
     | '/coach'
     | '/verwaltung/dokumente'
     | '/verwaltung/einstellungen'
@@ -243,7 +232,6 @@ export interface FileRouteTypes {
     | '/login'
     | '/material'
     | '/mitglied-werden'
-    | '/sitemap.xml'
     | '/_authenticated/coach'
     | '/_authenticated/verwaltung'
     | '/_authenticated/verwaltung/dokumente'
@@ -265,7 +253,6 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   MaterialRoute: typeof MaterialRoute
   MitgliedWerdenRoute: typeof MitgliedWerdenRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -345,13 +332,6 @@ declare module '@tanstack/react-router' {
       path: '/mitglied-werden'
       fullPath: '/mitglied-werden'
       preLoaderRoute: typeof MitgliedWerdenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/coach': {
@@ -457,18 +437,8 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   MaterialRoute: MaterialRoute,
   MitgliedWerdenRoute: MitgliedWerdenRoute,
-  SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
 
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

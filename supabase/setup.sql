@@ -473,7 +473,7 @@ CREATE POLICY "Jeder darf sich als Coach bewerben" ON public.coach_bewerbungen F
     AND length(email) BETWEEN 3 AND 320);
 
 -- ===== 0012_nachweis_upload_nur_server =====
-DROP POLICY IF EXISTS "Antragsnachweis hochladen" ON storage.objects;
+-- Entfällt: Nachweise werden direkt aus dem Formular hochgeladen (siehe Ende der Datei).
 
 -- ===== 0013_coach_karte_freigabe =====
 ALTER TABLE public.mitgliedsantraege
@@ -518,3 +518,16 @@ INSERT INTO storage.buckets (id, name, public) VALUES
   ('nachweise', 'nachweise', false),
   ('unterschriften', 'unterschriften', false)
 ON CONFLICT (id) DO NOTHING;
+
+-- ===== Nachweis-Upload direkt aus dem Formular =====
+-- Wirbelwind: Nachweise werden direkt aus dem Formular in die Ablage „nachweise“ hochgeladen (kein eigener Server mehr).
+-- Supabase prüft dabei Dateityp und Größe; Besucher dürfen nur neue Dateien in antraege/ ablegen, nichts lesen oder ändern.
+UPDATE storage.buckets
+SET file_size_limit = 10485760,
+    allowed_mime_types = ARRAY['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif']
+WHERE id = 'nachweise';
+
+DROP POLICY IF EXISTS "Antragsnachweis hochladen" ON storage.objects;
+CREATE POLICY "Antragsnachweis hochladen" ON storage.objects FOR INSERT TO anon, authenticated
+  WITH CHECK (bucket_id = 'nachweise'
+    AND name ~ '^antraege/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(pdf|jpg|jpeg|png|heic|webp)$');
