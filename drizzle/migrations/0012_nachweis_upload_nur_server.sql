@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Antragsnachweis hochladen" ON storage.objects;

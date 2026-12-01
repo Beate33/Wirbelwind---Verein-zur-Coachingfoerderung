@@ -1,0 +1,118 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1789650685897,
+      "tag": "0000_create_coaching_anfragen",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790010054639,
+      "tag": "0001_create_aufnahme_formulare",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1790096680882,
+      "tag": "0002_extend_membership_application",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1791007065347,
+      "tag": "0003_add_trainer_listing_intent_to_membership_applications",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1791462554451,
+      "tag": "0004_foerder_board",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1791517132095,
+      "tag": "0005_nachweise_storage_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793634819918,
+      "tag": "0006_app_role_vorstand",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1793635139321,
+      "tag": "0007_spendenverwaltung",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1793712810820,
+      "tag": "0008_vorstand_mitglieder_antraege",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1793713460482,
+      "tag": "0009_vorstand_auto_freischaltung",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1794583738150,
+      "tag": "0010_rls_policies_verschaerfen",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1794583745146,
+      "tag": "0011_coach_bewerbung_policy",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1794732300551,
+      "tag": "0012_nachweis_upload_nur_server",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1794733133153,
+      "tag": "0013_coach_karte_freigabe",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1794767287813,
+      "tag": "0014_einreichungen_nur_freigeschaltete_coaches",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1794773791248,
+      "tag": "0015_mitgliedsantrag_nachweis_datei",
+      "breakpoints": true
+    }
+  ]
+}

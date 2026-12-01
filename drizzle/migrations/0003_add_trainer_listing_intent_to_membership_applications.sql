@@ -1,0 +1,2 @@
+ALTER TABLE public.mitgliedsantraege ADD COLUMN trainer_eintrag_gewuenscht boolean NOT NULL DEFAULT false;
+COMMENT ON COLUMN public.mitgliedsantraege.trainer_eintrag_gewuenscht IS 'Applicant requests consideration for the coach/trainer network in addition to membership; separate from public map consent.';

@@ -1,0 +1,1 @@
+ALTER TABLE public.mitgliedsantraege ADD COLUMN IF NOT EXISTS qualifikation_nachweis_pfad text;
