@@ -1,9 +1,6 @@
-import { createServerFn } from "@tanstack/react-start";
-import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
-import type { Database } from "@/integrations/supabase/types";
-
-const EMPFAENGER = "post@wirbelwind-verein.de";
+import { supabase } from "@/integrations/supabase/client";
+import { sendeBenachrichtigung } from "@/lib/benachrichtigung";
 
 const schema = z.object({
   betreff: z.string().trim().min(1).max(200),
@@ -74,55 +71,14 @@ const mitgliedsantragSchema = z
     }
   });
 
-export const sendeAufnahmeBenachrichtigung = createServerFn({ method: "POST" })
-  .inputValidator((data) => schema.parse(data))
-  .handler(async ({ data }) => {
-    const text = [
-      data.einleitung,
-      "",
-      ...data.felder.map((f) => `${f.label}: ${f.wert || "–"}`),
-      "",
-      "— Diese Benachrichtigung wurde automatisch von der Wirbelwind-Website gesendet.",
-    ].join("\r\n");
+export async function sendeAufnahmeBenachrichtigung({ data }: { data: z.input<typeof schema> }) {
+  await sendeBenachrichtigung(schema.parse(data));
+  return { gesendet: true };
+}
 
-    const { sendeMail } = await import("@/lib/mail.server");
-    await sendeMail({
-      to: EMPFAENGER,
-      subject: data.betreff,
-      text,
-      replyTo: { name: data.absenderName, email: data.absenderEmail },
-    });
-
-    return { gesendet: true };
-  });
-
-export const reicheMitgliedsantragEin = createServerFn({ method: "POST" })
-  .inputValidator((data) => mitgliedsantragSchema.parse(data))
-  .handler(async ({ data }) => {
-    const supabaseUrl = process.env["SUPABASE_URL"];
-    const publishableKey = process.env["SUPABASE_PUBLISHABLE_KEY"];
-    if (!supabaseUrl || !publishableKey) {
-      throw new Error("Die sichere Übermittlung ist nicht konfiguriert.");
-    }
-
-    const supabasePublic = createClient<Database>(supabaseUrl, publishableKey, {
-      auth: { persistSession: false },
-      global: {
-        fetch: (input, init) => {
-          const headers = new Headers(init?.headers);
-          if (
-            publishableKey.startsWith("sb_") &&
-            headers.get("Authorization") === `Bearer ${publishableKey}`
-          ) {
-            headers.delete("Authorization");
-          }
-          headers.set("apikey", publishableKey);
-          return fetch(input, { ...init, headers });
-        },
-      },
-    });
-
-    const { error } = await supabasePublic.from("mitgliedsantraege").insert({
+export async function reicheMitgliedsantragEin({ data: eingabe }: { data: z.input<typeof mitgliedsantragSchema> }) {
+    const data = mitgliedsantragSchema.parse(eingabe);
+    const { error } = await supabase.from("mitgliedsantraege").insert({
       mitgliedschaft: "vereinsmitglied",
       vorname: data.vorname,
       nachname: data.nachname,
@@ -202,4 +158,4 @@ export const reicheMitgliedsantragEin = createServerFn({ method: "POST" })
     }
 
     return { eingereicht: true };
-  });
+}

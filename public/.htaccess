@@ -1,0 +1,24 @@
+# Reine Webseite: unbekannte Pfade auf index.html leiten.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  # Immer verschlüsselt und ohne www: http:// und www. auf https://wirbelwind-verein.de umleiten
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^(.*)$ https://wirbelwind-verein.de/$1 [R=301,L]
+  RewriteRule ^index\.html$ - [L]
+  RewriteRule ^api/ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# index.html nie zwischenspeichern, damit nach einem Upload sofort die neue Version lädt.
+<IfModule mod_headers.c>
+  <FilesMatch "^index\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>

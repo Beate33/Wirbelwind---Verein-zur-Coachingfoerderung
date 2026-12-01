@@ -1,0 +1,4 @@
+# Hilfsdateien (_smtp.php, _config.php) nie direkt aufrufbar machen.
+<FilesMatch "^_">
+  Require all denied
+</FilesMatch>

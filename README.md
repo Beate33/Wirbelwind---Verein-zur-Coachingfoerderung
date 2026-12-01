@@ -2,13 +2,13 @@
 
 website für meinen Verein erstellen
 
-## Development
+## Aufbau
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+- Reine Webseite (Vite + TanStack Router), wird bei jedem Push auf `main` per GitHub Action zu Netcup hochgeladen.
+- Datenbank, Anmeldung und Dateiablage: Supabase (`supabase/setup.sql`).
+- Mails: `public/api/*.php` senden per SMTP über post@wirbelwind-verein.de.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
