@@ -5,7 +5,8 @@ import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import tsConfigPaths from "vite-tsconfig-paths";
 
-// Ziel-Plattform für den Server-Teil: per NITRO_PRESET setzen (z. B. "node-server" oder "cloudflare_module").
+// Ziel: Cloudflare Workers (der Mailversand per SMTP nutzt worker-mailer).
+process.env.NITRO_PRESET ??= "cloudflare_module";
 
 export default defineConfig({
   plugins: [

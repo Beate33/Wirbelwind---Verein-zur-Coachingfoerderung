@@ -49,7 +49,7 @@ export const sendeAnfrageBenachrichtigung = createServerFn({ method: "POST" })
       to: EMPFAENGER,
       subject: betreff,
       text,
-      replyTo: `${data.name} <${data.email}>`,
+      replyTo: { name: data.name, email: data.email },
     });
 
     return { gesendet: true };

@@ -90,7 +90,7 @@ export const sendeAufnahmeBenachrichtigung = createServerFn({ method: "POST" })
       to: EMPFAENGER,
       subject: data.betreff,
       text,
-      replyTo: `${data.absenderName} <${data.absenderEmail}>`,
+      replyTo: { name: data.absenderName, email: data.absenderEmail },
     });
 
     return { gesendet: true };
