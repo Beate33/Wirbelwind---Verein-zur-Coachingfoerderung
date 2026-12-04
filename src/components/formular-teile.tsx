@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import logoUrl from "@/assets/logo-wirbelwind.png";
+import { EmailLink } from "@/components/email-link";
 
 const LOGO = logoUrl;
 
@@ -80,12 +81,7 @@ export function Danke({
       <p className="mt-3 text-pretty text-slate-soft">{text}</p>
       <p className="mt-4 text-sm text-slate-soft">
         Fragen dazu? Schreib uns jederzeit an{" "}
-        <a
-          href="mailto:post@wirbelwind-verein.de"
-          className="font-semibold text-brand-deep underline decoration-leaf/60 underline-offset-2 transition-colors hover:text-brand"
-        >
-          post@wirbelwind-verein.de
-        </a>
+        <EmailLink className="font-semibold text-brand-deep underline decoration-leaf/60 underline-offset-2 transition-colors hover:text-brand" />
         .
       </p>
       <Link

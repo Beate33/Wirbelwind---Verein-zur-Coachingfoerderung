@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import { EmailLink } from "@/components/email-link";
 
 type Abschnitt = { titel: string; absatz: string[] };
 
@@ -111,7 +112,7 @@ export function VereinsLesefassung() {
           <h3 className="font-display text-2xl font-medium text-slate-ink">Beitragsordnung</h3>
           <Lesetext abschnitte={beitragsordnung} />
         </div>
-        <p>Die Originale kannst du beim Vorstand einsehen oder per E-Mail an <a href="mailto:post@wirbelwind-verein.de?subject=Einsicht%20Vereinsdokumente" className="text-brand-deep underline underline-offset-2">post@wirbelwind-verein.de</a> anfragen.</p>
+        <p>Die Originale kannst du beim Vorstand einsehen oder per E-Mail an <EmailLink className="text-brand-deep underline underline-offset-2" betreff="Einsicht Vereinsdokumente" /> anfragen.</p>
       </div>
     </details>
   );

@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { FOKUS_LABEL, ladeCoaches, type Coach } from "@/data/coaches";
 import { useCallback, useState } from "react";
 import { CoachAnfrageDialog } from "@/components/coach-anfrage-dialog";
+import { EmailLink } from "@/components/email-link";
 
 const LOGO = logoUrl;
 
@@ -80,12 +81,9 @@ function Coaches() {
             <div className="mb-5 rounded-2xl bg-mist-deep/60 px-5 py-4 text-sm text-slate-soft ring-1 ring-black/5">
               Wir tragen gerade die ersten Coaches in unser Netzwerk ein – die Karte füllt
               sich in Kürze. Du coachst selbst oder arbeitest reflexintegrativ?{" "}
-              <a
-                href="mailto:post@wirbelwind-verein.de"
-                className="font-semibold text-brand-deep underline decoration-leaf/60 underline-offset-2 transition-colors hover:text-brand"
-              >
+              <EmailLink className="font-semibold text-brand-deep underline decoration-leaf/60 underline-offset-2 transition-colors hover:text-brand">
                 Melde dich gern.
-              </a>
+              </EmailLink>
             </div>
           )}
           <CoachMap coaches={COACHES} onAnfrage={oeffneAnfrage} />

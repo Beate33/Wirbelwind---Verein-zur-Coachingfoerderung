@@ -132,6 +132,11 @@ function MitgliedWerden() {
 
   async function absenden(event: React.FormEvent) {
     event.preventDefault();
+    // Honeypot: Das Feld „website“ ist für Menschen unsichtbar. Ist es ausgefüllt, war es ein Bot – still verwerfen.
+    if (new FormData(event.currentTarget as HTMLFormElement).get("website")) {
+      setGesendet(true);
+      return;
+    }
     const ergebnis = schema.safeParse(form);
     if (!ergebnis.success) {
       const neueFehler: Fehler = {};
@@ -194,6 +199,7 @@ function MitgliedWerden() {
 
           {gesendet ? <Danke titel="Vielen Dank für deinen Mitgliedsantrag." text="Dein Antrag ist bei uns eingegangen. Der Vorstand entscheidet über die Aufnahme und meldet sich persönlich bei dir." /> : (
             <form onSubmit={absenden} noValidate className="mt-12 space-y-12">
+            <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
               <FormAbschnitt nummer="01" titel="Persönliche Angaben">
                 <div className="grid gap-6 sm:grid-cols-2">
                   <Feld id="vorname" label="Vorname" pflicht fehler={fehler.vorname}><input id="vorname" autoComplete="given-name" maxLength={100} value={form.vorname} onChange={(e) => setze("vorname", e.target.value)} className={inputKlasse} aria-invalid={!!fehler.vorname} /></Feld>

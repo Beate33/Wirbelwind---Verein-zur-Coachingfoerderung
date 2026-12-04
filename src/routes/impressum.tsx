@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import logoUrl from "@/assets/logo-wirbelwind.png";
+import { EmailLink } from "@/components/email-link";
 
 const LOGO = logoUrl;
 
@@ -80,12 +81,7 @@ function Impressum() {
           <Abschnitt titel="Kontakt">
             <p>
               E-Mail:{" "}
-              <a
-                href="mailto:post@wirbelwind-verein.de"
-                className="font-semibold text-brand transition-colors hover:text-brand-deep"
-              >
-                post@wirbelwind-verein.de
-              </a>
+              <EmailLink className="font-semibold text-brand transition-colors hover:text-brand-deep" />
             </p>
           </Abschnitt>
 

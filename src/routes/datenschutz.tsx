@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import logoUrl from "@/assets/logo-wirbelwind.png";
+import { EmailLink } from "@/components/email-link";
 
 const LOGO = logoUrl;
 
@@ -80,12 +81,7 @@ function Datenschutz() {
               Uelzener Str. 4, 21406 Melbeck
               <br />
               E-Mail:{" "}
-              <a
-                href="mailto:post@wirbelwind-verein.de"
-                className="font-semibold text-brand-deep underline decoration-leaf/60 underline-offset-2 transition-colors hover:text-brand"
-              >
-                post@wirbelwind-verein.de
-              </a>
+              <EmailLink className="font-semibold text-brand-deep underline decoration-leaf/60 underline-offset-2 transition-colors hover:text-brand" />
             </p>
           </Abschnitt>
 
@@ -182,12 +178,7 @@ function Datenschutz() {
             <p>
               Eine erteilte Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen –
               formlos, am einfachsten per E-Mail an{" "}
-              <a
-                href="mailto:post@wirbelwind-verein.de"
-                className="font-semibold text-brand-deep underline decoration-leaf/60 underline-offset-2 transition-colors hover:text-brand"
-              >
-                post@wirbelwind-verein.de
-              </a>
+              <EmailLink className="font-semibold text-brand-deep underline decoration-leaf/60 underline-offset-2 transition-colors hover:text-brand" />
               . Zudem hast du das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, z.
               B. bei der Landesbeauftragten für den Datenschutz Niedersachsen.
             </p>
@@ -213,12 +204,7 @@ function Datenschutz() {
 
         <p className="mt-16 text-sm text-slate-soft">
           Fragen zum Datenschutz? Schreib uns an{" "}
-          <a
-            href="mailto:post@wirbelwind-verein.de"
-            className="font-semibold text-brand-deep underline decoration-leaf/60 underline-offset-2 transition-colors hover:text-brand"
-          >
-            post@wirbelwind-verein.de
-          </a>{" "}
+          <EmailLink className="font-semibold text-brand-deep underline decoration-leaf/60 underline-offset-2 transition-colors hover:text-brand" />{" "}
           oder schau auf der{" "}
           <Link
             to="/"

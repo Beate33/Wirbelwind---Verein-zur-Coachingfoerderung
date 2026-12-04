@@ -4,6 +4,7 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { sendeAnfrageBenachrichtigung } from "@/lib/anfrage-benachrichtigung.functions";
 import logoUrl from "@/assets/logo-wirbelwind.png";
+import { EmailLink } from "@/components/email-link";
 
 const LOGO = logoUrl;
 
@@ -108,6 +109,11 @@ function Anfrage() {
 
   async function absenden(e: React.FormEvent) {
     e.preventDefault();
+    // Honeypot: Das Feld „website“ ist für Menschen unsichtbar. Ist es ausgefüllt, war es ein Bot – still verwerfen.
+    if (new FormData(e.currentTarget as HTMLFormElement).get("website")) {
+      setGesendet(true);
+      return;
+    }
     const ergebnis = anfrageSchema.safeParse(form);
     if (!ergebnis.success) {
       const feldFehler: FormFehler = {};
@@ -220,12 +226,7 @@ function Anfrage() {
               </p>
               <p className="mt-4 text-sm text-slate-soft">
                 Du möchtest lieber direkt schreiben? Erreichbar sind wir unter{" "}
-                <a
-                  href="mailto:post@wirbelwind-verein.de"
-                  className="font-semibold text-brand-deep underline decoration-leaf/60 underline-offset-2 transition-colors hover:text-brand"
-                >
-                  post@wirbelwind-verein.de
-                </a>
+                <EmailLink className="font-semibold text-brand-deep underline decoration-leaf/60 underline-offset-2 transition-colors hover:text-brand" />
                 .
               </p>
               <Link
@@ -237,6 +238,7 @@ function Anfrage() {
             </div>
           ) : (
             <form onSubmit={absenden} noValidate className="mt-12 space-y-8">
+            <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
               <fieldset>
                 <legend className="text-sm font-semibold">Wen betrifft dein Anliegen?</legend>
                 <div className="mt-3 grid gap-3 sm:grid-cols-3">
@@ -414,12 +416,7 @@ function Anfrage() {
             </p>
             <p className="text-xs text-pretty text-slate-soft">
               Lieber persönlich fragen, bevor du das Formular ausfüllst? Schreib uns jederzeit an{" "}
-              <a
-                href="mailto:post@wirbelwind-verein.de"
-                className="font-semibold text-brand-deep underline decoration-leaf/60 underline-offset-2 transition-colors hover:text-brand"
-              >
-                post@wirbelwind-verein.de
-              </a>{" "}
+              <EmailLink className="font-semibold text-brand-deep underline decoration-leaf/60 underline-offset-2 transition-colors hover:text-brand" />{" "}
               – wir melden uns bei dir.
             </p>
           </div>

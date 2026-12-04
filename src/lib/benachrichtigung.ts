@@ -1,4 +1,4 @@
-// Schickt eine Benachrichtigung an den Verein (post@wirbelwind-verein.de).
+// Schickt eine Benachrichtigung an den Verein (Postfach des Vereins).
 // Versand erfolgt über public/api/benachrichtigung.php (SMTP über das eigene Postfach).
 
 export interface Benachrichtigung {

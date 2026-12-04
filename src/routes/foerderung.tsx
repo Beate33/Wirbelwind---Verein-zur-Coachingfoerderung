@@ -58,6 +58,10 @@ function Foerderung() {
 
   async function absenden(e: React.FormEvent) {
     e.preventDefault();
+    // Honeypot: Das Feld „website“ ist für Menschen unsichtbar. Ist es ausgefüllt, war es ein Bot – still verwerfen.
+    if (new FormData(e.currentTarget as HTMLFormElement).get("website")) {
+      return;
+    }
     setAllgFehler("");
     const r = schema.safeParse(form);
     const neu: Partial<Record<keyof Form | "datei", string>> = {};
@@ -153,6 +157,7 @@ function Foerderung() {
           </div>
         ) : (
           <form onSubmit={absenden} noValidate className="mt-10 space-y-6">
+            <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
             <Feld id="kontakt_name" label="Dein Name" pflicht fehler={fehler.kontakt_name}>
               <input id="kontakt_name" className={inputKlasse} value={form.kontakt_name} onChange={(e) => set("kontakt_name", e.target.value)} />
             </Feld>

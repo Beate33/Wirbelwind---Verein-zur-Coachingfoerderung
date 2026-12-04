@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import heroImage from "@/assets/coaching-hero.jpg";
 import kontaktImage from "@/assets/kontakt-haende.jpg";
 import logoUrl from "@/assets/logo-wirbelwind.png";
+import { EmailLink } from "@/components/email-link";
 
 const LOGO = logoUrl;
 
@@ -423,12 +424,7 @@ function Index() {
             <div className="mt-8 space-y-3 text-sm">
               <p className="flex items-center gap-3">
                 <span className="size-2 shrink-0 rounded-full bg-leaf" />
-                <a
-                  href="mailto:post@wirbelwind-verein.de"
-                  className="transition-colors hover:text-brand"
-                >
-                  post@wirbelwind-verein.de
-                </a>
+                <EmailLink className="transition-colors hover:text-brand" />
               </p>
               <p className="flex items-center gap-3">
                 <span className="size-2 shrink-0 rounded-full bg-slate-soft" />
@@ -481,12 +477,9 @@ function Index() {
               Vorstand
             </Link>
           </p>
-          <a
-            href="mailto:post@wirbelwind-verein.de?subject=Anfrage%20Vereinsdokumente"
-            className="text-xs text-mist underline decoration-mist/40 underline-offset-2 transition-colors hover:text-mist"
-          >
+          <EmailLink className="text-xs text-mist underline decoration-mist/40 underline-offset-2 transition-colors hover:text-mist" betreff="Anfrage Vereinsdokumente">
             Satzung & Vereinsdokumente auf Anfrage
-          </a>
+          </EmailLink>
         </div>
       </footer>
     </div>
