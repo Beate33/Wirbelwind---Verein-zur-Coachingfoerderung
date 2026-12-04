@@ -8,14 +8,17 @@
   RewriteRule ^(.*)$ https://wirbelwind-verein.de/$1 [R=301,L]
   RewriteRule ^index\.html$ - [L]
   RewriteRule ^api/ - [L]
+  # Seiten mit fertigem Kopf für Google ausliefern (scripts/seo.ts): /anfrage → seiten/anfrage.html
+  RewriteCond %{DOCUMENT_ROOT}/seiten/$1.html -f
+  RewriteRule ^([a-z0-9-]+)/?$ seiten/$1.html [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]
 </IfModule>
 
-# index.html nie zwischenspeichern, damit nach einem Upload sofort die neue Version lädt.
+# HTML-Seiten nie zwischenspeichern, damit nach einem Upload sofort die neue Version lädt.
 <IfModule mod_headers.c>
-  <FilesMatch "^index\.html$">
+  <FilesMatch "\.html$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
   <If "%{REQUEST_URI} =~ m#^/assets/#">
