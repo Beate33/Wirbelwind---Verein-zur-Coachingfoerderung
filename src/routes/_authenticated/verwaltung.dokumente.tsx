@@ -1,7 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { VerwaltungRahmen } from "@/components/verwaltung-rahmen";
-import satzungAsset from "@/assets/satzung.pdf.asset.json";
-import aenderungAsset from "@/assets/satzungsaenderung.pdf.asset.json";
 import beitragsordnungAsset from "@/assets/beitragsordnung.pdf.asset.json";
 
 export const Route = createFileRoute("/_authenticated/verwaltung/dokumente")({
@@ -21,8 +19,6 @@ export const Route = createFileRoute("/_authenticated/verwaltung/dokumente")({
 });
 
 const DOKS = [
-  { titel: "Satzung", info: "Grundordnung des Vereins (unterschriebenes Original)", url: satzungAsset.url },
-  { titel: "Satzungsänderung", info: "Aktueller Beschluss", url: aenderungAsset.url },
   { titel: "Beitragsordnung", info: "Beiträge & Ermäßigungen", url: beitragsordnungAsset.url },
 ];
 
