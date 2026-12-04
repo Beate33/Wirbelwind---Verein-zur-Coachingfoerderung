@@ -23,7 +23,6 @@ import { Route as MitgliedWerdenRouteImport } from './routes/mitglied-werden'
 import { Route as AuthenticatedCoachRouteImport } from './routes/_authenticated/coach'
 import { Route as AuthenticatedVerwaltungRouteImport } from './routes/_authenticated/verwaltung'
 import { Route as AuthenticatedVerwaltungIndexRouteImport } from './routes/_authenticated/verwaltung.index'
-import { Route as AuthenticatedVerwaltungDokumenteRouteImport } from './routes/_authenticated/verwaltung.dokumente'
 import { Route as AuthenticatedVerwaltungEinstellungenRouteImport } from './routes/_authenticated/verwaltung.einstellungen'
 import { Route as AuthenticatedVerwaltungFoerderantraegeRouteImport } from './routes/_authenticated/verwaltung.foerderantraege'
 import { Route as AuthenticatedVerwaltungMitgliederRouteImport } from './routes/_authenticated/verwaltung.mitglieder'
@@ -98,12 +97,6 @@ const AuthenticatedVerwaltungIndexRoute =
     path: '/',
     getParentRoute: () => AuthenticatedVerwaltungRoute,
   } as any)
-const AuthenticatedVerwaltungDokumenteRoute =
-  AuthenticatedVerwaltungDokumenteRouteImport.update({
-    id: '/dokumente',
-    path: '/dokumente',
-    getParentRoute: () => AuthenticatedVerwaltungRoute,
-  } as any)
 const AuthenticatedVerwaltungEinstellungenRoute =
   AuthenticatedVerwaltungEinstellungenRouteImport.update({
     id: '/einstellungen',
@@ -136,7 +129,6 @@ export interface FileRoutesByFullPath {
   '/mitglied-werden': typeof MitgliedWerdenRoute
   '/coach': typeof AuthenticatedCoachRoute
   '/verwaltung': typeof AuthenticatedVerwaltungRouteWithChildren
-  '/verwaltung/dokumente': typeof AuthenticatedVerwaltungDokumenteRoute
   '/verwaltung/einstellungen': typeof AuthenticatedVerwaltungEinstellungenRoute
   '/verwaltung/foerderantraege': typeof AuthenticatedVerwaltungFoerderantraegeRoute
   '/verwaltung/mitglieder': typeof AuthenticatedVerwaltungMitgliederRoute
@@ -154,7 +146,6 @@ export interface FileRoutesByTo {
   '/material': typeof MaterialRoute
   '/mitglied-werden': typeof MitgliedWerdenRoute
   '/coach': typeof AuthenticatedCoachRoute
-  '/verwaltung/dokumente': typeof AuthenticatedVerwaltungDokumenteRoute
   '/verwaltung/einstellungen': typeof AuthenticatedVerwaltungEinstellungenRoute
   '/verwaltung/foerderantraege': typeof AuthenticatedVerwaltungFoerderantraegeRoute
   '/verwaltung/mitglieder': typeof AuthenticatedVerwaltungMitgliederRoute
@@ -175,7 +166,6 @@ export interface FileRoutesById {
   '/mitglied-werden': typeof MitgliedWerdenRoute
   '/_authenticated/coach': typeof AuthenticatedCoachRoute
   '/_authenticated/verwaltung': typeof AuthenticatedVerwaltungRouteWithChildren
-  '/_authenticated/verwaltung/dokumente': typeof AuthenticatedVerwaltungDokumenteRoute
   '/_authenticated/verwaltung/einstellungen': typeof AuthenticatedVerwaltungEinstellungenRoute
   '/_authenticated/verwaltung/foerderantraege': typeof AuthenticatedVerwaltungFoerderantraegeRoute
   '/_authenticated/verwaltung/mitglieder': typeof AuthenticatedVerwaltungMitgliederRoute
@@ -196,7 +186,6 @@ export interface FileRouteTypes {
     | '/mitglied-werden'
     | '/coach'
     | '/verwaltung'
-    | '/verwaltung/dokumente'
     | '/verwaltung/einstellungen'
     | '/verwaltung/foerderantraege'
     | '/verwaltung/mitglieder'
@@ -214,7 +203,6 @@ export interface FileRouteTypes {
     | '/material'
     | '/mitglied-werden'
     | '/coach'
-    | '/verwaltung/dokumente'
     | '/verwaltung/einstellungen'
     | '/verwaltung/foerderantraege'
     | '/verwaltung/mitglieder'
@@ -234,7 +222,6 @@ export interface FileRouteTypes {
     | '/mitglied-werden'
     | '/_authenticated/coach'
     | '/_authenticated/verwaltung'
-    | '/_authenticated/verwaltung/dokumente'
     | '/_authenticated/verwaltung/einstellungen'
     | '/_authenticated/verwaltung/foerderantraege'
     | '/_authenticated/verwaltung/mitglieder'
@@ -355,13 +342,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVerwaltungIndexRouteImport
       parentRoute: typeof AuthenticatedVerwaltungRoute
     }
-    '/_authenticated/verwaltung/dokumente': {
-      id: '/_authenticated/verwaltung/dokumente'
-      path: '/dokumente'
-      fullPath: '/verwaltung/dokumente'
-      preLoaderRoute: typeof AuthenticatedVerwaltungDokumenteRouteImport
-      parentRoute: typeof AuthenticatedVerwaltungRoute
-    }
     '/_authenticated/verwaltung/einstellungen': {
       id: '/_authenticated/verwaltung/einstellungen'
       path: '/einstellungen'
@@ -387,7 +367,6 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedVerwaltungRouteChildren {
-  AuthenticatedVerwaltungDokumenteRoute: typeof AuthenticatedVerwaltungDokumenteRoute
   AuthenticatedVerwaltungEinstellungenRoute: typeof AuthenticatedVerwaltungEinstellungenRoute
   AuthenticatedVerwaltungFoerderantraegeRoute: typeof AuthenticatedVerwaltungFoerderantraegeRoute
   AuthenticatedVerwaltungMitgliederRoute: typeof AuthenticatedVerwaltungMitgliederRoute
@@ -396,8 +375,6 @@ interface AuthenticatedVerwaltungRouteChildren {
 
 const AuthenticatedVerwaltungRouteChildren: AuthenticatedVerwaltungRouteChildren =
   {
-    AuthenticatedVerwaltungDokumenteRoute:
-      AuthenticatedVerwaltungDokumenteRoute,
     AuthenticatedVerwaltungEinstellungenRoute:
       AuthenticatedVerwaltungEinstellungenRoute,
     AuthenticatedVerwaltungFoerderantraegeRoute:

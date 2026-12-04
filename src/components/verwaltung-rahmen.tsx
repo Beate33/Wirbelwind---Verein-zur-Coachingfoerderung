@@ -26,7 +26,6 @@ export function VerwaltungRahmen({ istVorstand, email, children }: { istVorstand
             <Link to="/verwaltung/mitglieder" activeProps={{ className: "font-semibold text-primary" }}>Mitglieder</Link>
             <Link to="/verwaltung/foerderantraege" activeProps={{ className: "font-semibold text-primary" }}>Förderanträge</Link>
             <Link to="/verwaltung/einstellungen" activeProps={{ className: "font-semibold text-primary" }}>Vereinsdaten</Link>
-            <Link to="/verwaltung/dokumente" activeProps={{ className: "font-semibold text-primary" }}>Dokumente</Link>
             <span className="hidden text-muted-foreground sm:inline">{email}</span>
             <button onClick={abmelden} className="rounded-full border border-border px-3 py-1">Abmelden</button>
           </nav>
