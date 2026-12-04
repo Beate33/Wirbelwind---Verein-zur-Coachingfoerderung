@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import logoAsset from "@/assets/logo-wirbelwind.png.asset.json";
+import logoUrl from "@/assets/logo-wirbelwind.png";
 
 export const Route = createFileRoute("/login")({
   staticData: { sitemap: false },
@@ -40,7 +40,7 @@ function Login() {
     <div className="flex min-h-screen items-center justify-center bg-background px-6">
       <form onSubmit={absenden} className="w-full max-w-sm space-y-4 rounded-2xl border border-border bg-card p-8 shadow-sm">
         <Link to="/" className="flex items-center gap-3">
-          <img src={logoAsset.url} alt="Wirbelwind Logo" className="size-10 rounded-full object-cover" />
+          <img src={logoUrl} alt="Wirbelwind Logo" className="size-10 rounded-full object-cover" />
           <span className="font-display text-lg">Wirbelwind · Vorstand</span>
         </Link>
         <h1 className="font-display text-2xl">Anmelden</h1>

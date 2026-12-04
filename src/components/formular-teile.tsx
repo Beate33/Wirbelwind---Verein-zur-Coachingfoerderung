@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import logoAsset from "@/assets/logo-wirbelwind.png.asset.json";
+import logoUrl from "@/assets/logo-wirbelwind.png";
 
-const LOGO = logoAsset.url;
+const LOGO = logoUrl;
 
 export const inputKlasse =
   "w-full rounded-xl border-0 bg-mist px-4 py-3 text-sm ring-1 ring-slate-ink/15 transition-shadow placeholder:text-slate-soft/60 focus:ring-2 focus:ring-brand focus:outline-none";

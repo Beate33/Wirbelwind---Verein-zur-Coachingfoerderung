@@ -1,12 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import logoAsset from "@/assets/logo-wirbelwind.png.asset.json";
+import logoUrl from "@/assets/logo-wirbelwind.png";
 import { CoachMap } from "@/components/coach-map";
 import { useQuery } from "@tanstack/react-query";
 import { FOKUS_LABEL, ladeCoaches, type Coach } from "@/data/coaches";
 import { useCallback, useState } from "react";
 import { CoachAnfrageDialog } from "@/components/coach-anfrage-dialog";
 
-const LOGO = logoAsset.url;
+const LOGO = logoUrl;
 
 const TITEL = "Unsere Coaches – Wirbelwind";
 const BESCHREIBUNG =

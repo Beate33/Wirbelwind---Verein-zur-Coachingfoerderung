@@ -2,7 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import logoAsset from "@/assets/logo-wirbelwind.png.asset.json";
+import logoUrl from "@/assets/logo-wirbelwind.png";
 
 export function VerwaltungRahmen({ istVorstand, email, children }: { istVorstand: boolean; email: string; children: ReactNode }) {
   const navigate = useNavigate();
@@ -18,7 +18,7 @@ export function VerwaltungRahmen({ istVorstand, email, children }: { istVorstand
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
           <Link to="/" className="flex items-center gap-3">
-            <img src={logoAsset.url} alt="Wirbelwind Logo" className="size-9 rounded-full object-cover" />
+            <img src={logoUrl} alt="Wirbelwind Logo" className="size-9 rounded-full object-cover" />
             <span className="font-display text-lg">Wirbelwind · Vorstand</span>
           </Link>
           <nav className="flex items-center gap-5 text-sm">

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import logoAsset from "@/assets/logo-wirbelwind.png.asset.json";
+import logoUrl from "@/assets/logo-wirbelwind.png";
 
-const LOGO = logoAsset.url;
+const LOGO = logoUrl;
 
 const TITEL = "Datenschutzerklärung – Wirbelwind";
 const BESCHREIBUNG =

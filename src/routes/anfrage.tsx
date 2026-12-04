@@ -3,9 +3,9 @@ import { useState } from "react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { sendeAnfrageBenachrichtigung } from "@/lib/anfrage-benachrichtigung.functions";
-import logoAsset from "@/assets/logo-wirbelwind.png.asset.json";
+import logoUrl from "@/assets/logo-wirbelwind.png";
 
-const LOGO = logoAsset.url;
+const LOGO = logoUrl;
 
 const TITEL = "Coaching-Anfrage – Wirbelwind";
 const BESCHREIBUNG =

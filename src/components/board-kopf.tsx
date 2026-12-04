@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import logoAsset from "@/assets/logo-wirbelwind.png.asset.json";
+import logoUrl from "@/assets/logo-wirbelwind.png";
 
 export function BoardKopf({ titel }: { titel: string }) {
   const navigate = useNavigate();
@@ -18,7 +18,7 @@ export function BoardKopf({ titel }: { titel: string }) {
     <header className="border-b border-slate-ink/10 bg-mist">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
         <Link to="/" className="flex items-center gap-3">
-          <img src={logoAsset.url} alt="Wirbelwind Logo" className="size-10 rounded-full bg-white object-cover ring-1 ring-black/5" />
+          <img src={logoUrl} alt="Wirbelwind Logo" className="size-10 rounded-full bg-white object-cover ring-1 ring-black/5" />
           <div className="leading-none">
             <p className="font-display text-lg font-semibold">Wirbelwind</p>
             <p className="mt-1 text-xs text-slate-soft">{titel}</p>
