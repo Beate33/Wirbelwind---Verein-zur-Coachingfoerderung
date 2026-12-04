@@ -57,8 +57,8 @@ function Material() {
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {[
-              { t: "Präsentation", d: "32 Folien für den Beamer, Schritt für Schritt durch alle sieben Teile.", m: "PDF · 16:9", u: "/material/Wer-steuert-eigentlich-wen_Praesentation.pdf" },
-              { t: "Workshop-Konzept", d: "Der Leitfaden für Lehrkräfte und Coaches mit Ablauf, Fragen und Zeiten.", m: "PDF · 5 Seiten", u: "/material/Wer-steuert-eigentlich-wen_Workshop-Konzept.pdf" },
+              { t: "Präsentation", d: "26 Folien für den Beamer, Schritt für Schritt durch alle sieben Teile.", m: "PDF · 16:9", u: "/material/Wer-steuert-eigentlich-wen_Praesentation.pdf" },
+              { t: "Workshop-Konzept", d: "Der Leitfaden für Lehrkräfte und Coaches mit Ablauf, Fragen und Zeiten.", m: "PDF · 4 Seiten", u: "/material/Wer-steuert-eigentlich-wen_Workshop-Konzept.pdf" },
               { t: "Fazitbogen", d: "„Mein Handy und ich“ – das persönliche Arbeitsblatt zum Ausdrucken.", m: "PDF · 1 Seite", u: "/material/Mein-Handy-und-ich_Fazitbogen.pdf" },
             ].map((k, i) => (
               <div key={k.t} className="flex flex-col rounded-3xl bg-mist/80 p-7 ring-1 ring-black/5">
