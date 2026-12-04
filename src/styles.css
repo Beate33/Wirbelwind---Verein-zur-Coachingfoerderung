@@ -3,8 +3,8 @@
 @import "tw-animate-css";
 
 @theme {
-  --font-display: "Fraunces", serif;
-  --font-body: "Karla", sans-serif;
+  --font-display: "Fraunces Variable", "Fraunces", serif;
+  --font-body: "Karla Variable", "Karla", sans-serif;
   --color-brand: oklch(0.6 0.115 235);
   --color-brand-deep: oklch(0.46 0.11 248);
   --color-leaf: oklch(0.76 0.15 130);

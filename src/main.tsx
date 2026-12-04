@@ -2,6 +2,11 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "@tanstack/react-router";
 import { getRouter } from "./router";
+// Schriften liegen mit auf dem eigenen Server (kein Abruf bei Google).
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/fraunces/wght-italic.css";
+import "@fontsource-variable/karla";
+import "@fontsource-variable/karla/wght-italic.css";
 import "./styles.css";
 
 // Nach einem neuen Upload gibt es alte Programmteile nicht mehr. Statt eines Fehlers die Seite einmal neu laden.
