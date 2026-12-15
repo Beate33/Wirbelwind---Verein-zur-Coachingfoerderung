@@ -1,12 +1,12 @@
 # Hält die kostenlose Supabase-Datenbank wach: Supabase pausiert Projekte nach etwa
-# einer Woche ohne Aktivität. Alle 3 Tage eine harmlose Leseanfrage (öffentliche Coach-Karte).
+# einer Woche ohne Aktivität. Täglich mehrere harmlose Leseanfragen (öffentliche Coach-Karte).
 # Nutzt nur die öffentlichen Werte aus .env.production – kein Geheimnis nötig.
 # Schlägt die Anfrage fehl, schickt GitHub eine Mail (Datenbank evtl. schon pausiert).
 name: Supabase wach halten
 
 on:
   schedule:
-    - cron: "17 5 */3 * *"
+    - cron: "17 5 * * *"
   workflow_dispatch:
 
 jobs:
@@ -18,7 +18,10 @@ jobs:
         run: |
           URL=$(grep '^VITE_SUPABASE_URL=' .env.production | cut -d= -f2-)
           KEY=$(grep '^VITE_SUPABASE_PUBLISHABLE_KEY=' .env.production | cut -d= -f2-)
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$URL/rest/v1/rpc/oeffentliche_coaches" \
-            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}')
-          echo "Antwort: $STATUS"
-          test "$STATUS" = "200"
+          for i in 1 2 3; do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$URL/rest/v1/rpc/oeffentliche_coaches" \
+              -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}')
+            echo "Antwort $i: $STATUS"
+            test "$STATUS" = "200" || exit 1
+            sleep 5
+          done
