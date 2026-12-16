@@ -100,7 +100,7 @@ function Impressum() {
 
           <Abschnitt titel="Umsatzsteuer">
             <p>
-              Der Verein ist gemeinnützig und damit umsatzsteuerlich nicht veranlagt; eine
+              Gemeinnützigkeit beantragt (Stand: Dezember 2026). Der Verein ist umsatzsteuerlich nicht veranlagt; eine
               Umsatzsteuer-Identifikationsnummer ist nicht vorhanden.
             </p>
           </Abschnitt>

@@ -12,12 +12,11 @@ const BESCHREIBUNG =
   "Beantrage einen Zuschuss von Wirbelwind zu Coaching oder Reflexintegration für dein Kind.";
 
 export const Route = createFileRoute("/foerderung")({
-  staticData: { sitemap: false },
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: TITEL },
       { name: "description", content: BESCHREIBUNG },
-      { name: "robots", content: "noindex" },
       { property: "og:title", content: TITEL },
       { property: "og:description", content: BESCHREIBUNG },
       { property: "og:type", content: "website" },
@@ -141,6 +140,7 @@ function Foerderung() {
           Wirbelwind übernimmt 60 % der Coachingkosten direkt beim Coach. Du zahlst nur noch den Eigenanteil von 40 %.
           Alle Angaben behandeln wir vertraulich.
         </p>
+        <p className="mt-3 text-xs text-slate-soft">Förderung, sofern Fördermittel vorhanden sind.</p>
 
         {aktenzeichen ? (
           <div className="mt-12 rounded-3xl bg-leaf/10 p-8 ring-1 ring-leaf/30">

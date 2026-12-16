@@ -6,9 +6,9 @@ import { EmailLink } from "@/components/email-link";
 
 const LOGO = logoUrl;
 
-const TITEL = "Wirbelwind – Verein für Coachingförderung";
+const TITEL = "Sponsoren gesucht – Wirbelwind, Verein für Coachingförderung";
 const BESCHREIBUNG =
-  "Wir bezuschussen Coaching und Reflexintegration für Kinder und Jugendliche aus finanziell oder sozial belasteten Familien – 60 % der Kosten.";
+  "Wirbelwind sucht Sponsoren: Unterstütze Coaching und Reflexintegration für Kinder und Jugendliche aus finanziell oder sozial belasteten Familien.";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -137,7 +137,8 @@ function Index() {
               </Link>
             </div>
             <p className="mt-6 text-xs text-slate-soft">
-              Der Verein finanziert sich ausschließlich über Spenden.
+              Der Verein finanziert sich ausschließlich über Spenden. Gerade suchen wir Sponsoren –
+              vielleicht magst du dabei sein?
             </p>
           </div>
           <div className="lg:col-span-5">
@@ -327,7 +328,7 @@ function Index() {
           </div>
           <p className="mt-10 text-sm text-mist/50">
             Bei bewilligter Förderung übernimmt der Verein fest 60 % der Kosten; der Eigenanteil
-            der Familie beträgt 40 %. Das Verfahren befindet sich derzeit noch im Aufbau.
+            der Familie beträgt 40 %. Förderung, sofern Fördermittel vorhanden sind. Das Verfahren befindet sich derzeit noch im Aufbau.
           </p>
         </div>
       </section>
@@ -344,20 +345,21 @@ function Index() {
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           <div className="flex flex-col rounded-3xl bg-brand p-8 text-mist">
             <p className="text-xs font-semibold tracking-[0.18em] text-mist/70 uppercase">
-              Für Spender
+              Für Sponsoren &amp; Spender
             </p>
             <h3 className="mt-4 font-display text-2xl font-medium tracking-tight">
-              Fördere Coaching
+              Werde Sponsor
             </h3>
             <p className="mt-3 flex-1 text-pretty text-mist/80">
-              Mit deiner Spende finanzierst du den Zuschuss, der Kindern und Jugendlichen
-              professionelle Begleitung eröffnet.
+              Wir sind im Aufbau und suchen Sponsoren. Mit deiner Unterstützung machst du die
+              ersten Zuschüsse möglich, die Kindern und Jugendlichen professionelle Begleitung
+              eröffnen. Magst du mit uns ins Gespräch kommen?
             </p>
             <a
               href="#kontakt"
               className="mt-6 self-start rounded-full bg-mist px-5 py-2.5 font-semibold text-brand-deep transition-colors hover:bg-mist-deep"
             >
-              Jetzt fördern
+              Sponsor werden
             </a>
           </div>
           <div
@@ -400,12 +402,21 @@ function Index() {
               Du suchst Unterstützung für dein Kind, eine*n Jugendliche*n oder dich selbst?
               Reiche dein Anliegen vertraulich ein.
             </p>
-            <Link
-              to="/anfrage"
-              className="mt-6 self-start rounded-full bg-brand px-5 py-2.5 font-semibold text-mist transition-colors hover:bg-brand-deep"
-            >
-              Anfrage einreichen
-            </Link>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Link
+                to="/anfrage"
+                className="rounded-full bg-brand px-5 py-2.5 font-semibold text-mist transition-colors hover:bg-brand-deep"
+              >
+                Anfrage einreichen
+              </Link>
+              <Link
+                to="/foerderung"
+                className="rounded-full px-5 py-2.5 font-semibold ring-1 ring-slate-ink/15 transition-colors hover:ring-slate-ink/40"
+              >
+                Förderantrag stellen
+              </Link>
+            </div>
+            <p className="mt-3 text-xs text-slate-soft">Förderung, sofern Fördermittel vorhanden sind.</p>
           </div>
         </div>
       </section>
@@ -434,6 +445,7 @@ function Index() {
                 <span className="size-2 shrink-0 rounded-full bg-brand" />
                 Spendenkonto: IBAN DE20 1101 0101 5288 1000 51
               </p>
+              <p className="pl-5 text-xs text-slate-soft">Gemeinnützigkeit beantragt (Stand: Dezember 2026)</p>
             </div>
           </div>
           <img
