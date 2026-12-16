@@ -3,6 +3,7 @@ import heroImage from "@/assets/coaching-hero.jpg";
 import kontaktImage from "@/assets/kontakt-haende.jpg";
 import logoUrl from "@/assets/logo-wirbelwind.png";
 import { EmailLink } from "@/components/email-link";
+import { SpendenKasten } from "@/components/spenden-kasten";
 
 const LOGO = logoUrl;
 
@@ -71,10 +72,10 @@ function Index() {
             </Link>
           </nav>
           <a
-            href="#helfen"
+            href="#spenden"
             className="hidden md:inline-block rounded-full bg-brand px-4 py-2 text-sm font-semibold text-mist transition-colors hover:bg-brand-deep"
           >
-            Unterstützen
+            Spenden
           </a>
           <details className="group relative md:hidden">
             <summary className="flex size-11 cursor-pointer list-none items-center justify-center rounded-full ring-1 ring-slate-ink/15 [&::-webkit-details-marker]:hidden" aria-label="Menü öffnen">
@@ -92,7 +93,7 @@ function Index() {
               <Link to="/mitglied-werden" className="rounded-xl px-4 py-2.5 hover:bg-mist-deep">Mitglied werden</Link>
               <a href="#ablauf" className="rounded-xl px-4 py-2.5 hover:bg-mist-deep">So funktioniert's</a>
               <a href="#kontakt" className="rounded-xl px-4 py-2.5 hover:bg-mist-deep">Kontakt</a>
-              <a href="#helfen" className="rounded-xl px-4 py-2.5 hover:bg-mist-deep">Unterstützen</a>
+              <a href="#spenden" className="rounded-xl px-4 py-2.5 hover:bg-mist-deep">Spenden</a>
               <Link to="/anfrage" className="mt-1 rounded-full bg-brand px-4 py-2.5 text-center font-semibold text-mist">Anfrage stellen</Link>
             </nav>
           </details>
@@ -136,9 +137,11 @@ function Index() {
                 Mitglied werden
               </Link>
             </div>
-            <p className="mt-6 text-xs text-slate-soft">
-              Der Verein finanziert sich ausschließlich über Spenden. Gerade suchen wir Sponsoren –
-              vielleicht magst du dabei sein?
+            <SpendenKasten />
+            <p className="mt-4 text-xs text-slate-soft">
+              Gerade suchen wir auch{" "}
+              <a href="#helfen" className="font-semibold text-brand-deep underline underline-offset-2">Sponsoren</a>{" "}
+              – vielleicht magst du dabei sein?
             </p>
           </div>
           <div className="lg:col-span-5">
@@ -443,7 +446,7 @@ function Index() {
               </p>
               <p className="flex items-center gap-3">
                 <span className="size-2 shrink-0 rounded-full bg-brand" />
-                Spendenkonto: IBAN DE20 1101 0101 5288 1000 51
+                Spendenkonto: Beate Hauk, IBAN DE20 1101 0101 5288 1000 51
               </p>
               <p className="pl-5 text-xs text-slate-soft">Gemeinnützigkeit beantragt (Stand: Dezember 2026)</p>
             </div>
