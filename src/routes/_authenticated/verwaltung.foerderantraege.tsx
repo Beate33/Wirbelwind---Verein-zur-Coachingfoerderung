@@ -44,7 +44,7 @@ function Foerderantraege() {
           ["Kontakt", `${s(z.email)}${z.telefon ? `\n${s(z.telefon)}` : ""}`],
           ["Wohnort", `${s(z.plz)} ${s(z.ort)}`],
           ["Kind / Jugendliche:r", `${s(z.kind_vorname)}${z.kind_alter ? `, ${s(z.kind_alter)} Jahre` : ""}`],
-          ["Gewünschter Coach", s(z.wunsch_coach)],
+          ["Coach", s(z.wunsch_coach)],
           ["Nachweis hochgeladen", z.nachweis_pfad ? "Ja" : "Nein"],
           ["Anliegen", s(z.anliegen)],
         ]}

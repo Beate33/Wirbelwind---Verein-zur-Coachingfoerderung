@@ -27,6 +27,8 @@ export const Route = createFileRoute("/foerderung")({
 });
 
 const schema = z.object({
+  antragsteller: z.enum(["familie", "coach"]),
+  einverstaendnis: z.boolean(),
   kontakt_name: z.string().trim().min(1, "Bitte gib deinen Namen an.").max(200),
   email: z.string().trim().email("Bitte gib eine gültige E-Mail-Adresse an.").max(255),
   telefon: z.string().trim().max(30),
@@ -41,6 +43,7 @@ const schema = z.object({
 
 type Form = Omit<z.infer<typeof schema>, "datenschutz"> & { datenschutz: boolean };
 const START: Form = {
+  antragsteller: "familie", einverstaendnis: false,
   kontakt_name: "", email: "", telefon: "", plz: "", ort: "", kind_vorname: "",
   kind_alter: "", anliegen: "", wunsch_coach: "", datenschutz: false,
 };
@@ -52,6 +55,8 @@ function Foerderung() {
   const [sendet, setSendet] = useState(false);
   const [allgFehler, setAllgFehler] = useState("");
   const [aktenzeichen, setAktenzeichen] = useState("");
+
+  const mitCoach = form.antragsteller === "coach";
 
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -67,10 +72,14 @@ function Foerderung() {
     if (!r.success) for (const i of r.error.issues) neu[i.path[0] as keyof Form] ??= i.message;
     if (!datei) neu.datei = "Bitte lade einen Nachweis hoch.";
     else if (datei.size > 10 * 1024 * 1024) neu.datei = "Die Datei darf höchstens 10 MB groß sein.";
+    if (mitCoach && !form.wunsch_coach.trim()) neu.wunsch_coach = "Bitte gib den Namen des Coaches an.";
+    if (mitCoach && !form.einverstaendnis) neu.einverstaendnis = "Bitte bestätige das Einverständnis der Familie.";
     setFehler(neu);
     if (!r.success || Object.keys(neu).length > 0 || !datei) return;
 
     setSendet(true);
+    // Wer den Antrag stellt, steht im Coach-Feld – so sieht es der Vorstand in Liste und Mail.
+    const coach = mitCoach ? `Antrag gemeinsam mit Coach: ${r.data.wunsch_coach}`.slice(0, 300) : r.data.wunsch_coach;
     try {
       const endung = (datei.name.split(".").pop() || "pdf").toLowerCase().replace(/[^a-z0-9]/g, "");
       const puffer = new Uint8Array(await datei.arrayBuffer());
@@ -91,7 +100,7 @@ function Foerderung() {
           kind_vorname: r.data.kind_vorname,
           kind_alter: r.data.kind_alter ? Number(r.data.kind_alter) : null,
           anliegen: r.data.anliegen,
-          wunsch_coach: r.data.wunsch_coach || null,
+          wunsch_coach: coach || null,
           nachweis_pfad: pfad,
           datenschutz: true,
         });
@@ -112,7 +121,7 @@ function Foerderung() {
               { label: "E-Mail", wert: r.data.email },
               { label: "Ort", wert: `${r.data.plz} ${r.data.ort}` },
               { label: "Kind", wert: `${r.data.kind_vorname}${r.data.kind_alter ? `, ${r.data.kind_alter} Jahre` : ""}` },
-              { label: "Gewünschter Coach", wert: r.data.wunsch_coach },
+              { label: "Coach", wert: coach },
             ],
           },
         });
@@ -158,11 +167,25 @@ function Foerderung() {
         ) : (
           <form onSubmit={absenden} noValidate className="mt-10 space-y-6">
             <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-            <Feld id="kontakt_name" label="Dein Name" pflicht fehler={fehler.kontakt_name}>
+            <fieldset>
+              <legend className="text-sm font-semibold">Wer stellt den Antrag?</legend>
+              <div className="mt-2 space-y-2 text-sm">
+                {([
+                  ["familie", "Ich stelle den Antrag als Familie"],
+                  ["coach", "Ich stelle ihn als Coach gemeinsam mit der Familie"],
+                ] as const).map(([wert, text]) => (
+                  <label key={wert} className="flex items-start gap-3">
+                    <input type="radio" name="antragsteller" className="mt-1 size-4 shrink-0 accent-brand" checked={form.antragsteller === wert} onChange={() => set("antragsteller", wert)} />
+                    <span>{text}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <Feld id="kontakt_name" label={mitCoach ? "Name der Kontaktperson in der Familie" : "Dein Name"} pflicht fehler={fehler.kontakt_name}>
               <input id="kontakt_name" className={inputKlasse} value={form.kontakt_name} onChange={(e) => set("kontakt_name", e.target.value)} />
             </Feld>
             <div className="grid gap-6 md:grid-cols-2">
-              <Feld id="email" label="E-Mail" pflicht fehler={fehler.email}>
+              <Feld id="email" label={mitCoach ? "E-Mail der Familie" : "E-Mail"} pflicht fehler={fehler.email}>
                 <input id="email" type="email" className={inputKlasse} value={form.email} onChange={(e) => set("email", e.target.value)} />
               </Feld>
               <Feld id="telefon" label="Telefon" fehler={fehler.telefon}>
@@ -188,16 +211,27 @@ function Foerderung() {
             <Feld id="anliegen" label="Worum geht es?" pflicht fehler={fehler.anliegen}>
               <textarea id="anliegen" rows={5} className={inputKlasse} value={form.anliegen} onChange={(e) => set("anliegen", e.target.value)} />
             </Feld>
-            <Feld id="wunsch_coach" label="Welcher Coach?" fehler={fehler.wunsch_coach}>
+            <Feld id="wunsch_coach" label={mitCoach ? "Dein Name (Coach)" : "Welcher Coach?"} pflicht={mitCoach} fehler={fehler.wunsch_coach}>
               <input id="wunsch_coach" className={inputKlasse} value={form.wunsch_coach} onChange={(e) => set("wunsch_coach", e.target.value)} />
-              <p className="mt-2 text-xs text-slate-soft">
-                Noch keinen? Schau gern in unser{" "}
-                <Link to="/coaches" className="font-semibold text-brand-deep underline underline-offset-2">Coach-Netzwerk</Link>.
-              </p>
+              {!mitCoach && (
+                <p className="mt-2 text-xs text-slate-soft">
+                  Noch keinen? Schau gern in unser{" "}
+                  <Link to="/coaches" className="font-semibold text-brand-deep underline underline-offset-2">Coach-Netzwerk</Link>.
+                </p>
+              )}
             </Feld>
-            <Feld id="datei" label="Nachweis (z. B. Bescheid über Sozialleistungen)" pflicht fehler={fehler.datei} hinweis="PDF oder Foto, höchstens 10 MB. Nur der Vorstand sieht diese Datei.">
+            <Feld id="datei" label="Nachweis (z. B. Wohngeld- oder Bürgergeld-/Grundsicherungsbescheid)" pflicht fehler={fehler.datei} hinweis="PDF oder Foto, höchstens 10 MB. Nur der Vorstand sieht diese Datei.">
               <input id="datei" type="file" accept=".pdf,image/*" className={inputKlasse} onChange={(e) => setDatei(e.target.files?.[0] ?? null)} />
             </Feld>
+            {mitCoach && (
+              <div>
+                <label className="flex items-start gap-3 text-sm">
+                  <input type="checkbox" className="mt-1 size-4 shrink-0 accent-brand" checked={form.einverstaendnis} onChange={(e) => set("einverstaendnis", e.target.checked)} />
+                  <span>Die Familie ist mit diesem Antrag und der Speicherung ihrer Angaben einverstanden.</span>
+                </label>
+                {fehler.einverstaendnis && <p className="mt-1 text-xs text-brand-deep">{fehler.einverstaendnis}</p>}
+              </div>
+            )}
             <label className="flex items-start gap-3 text-sm">
               <input type="checkbox" className="mt-1 size-4 accent-brand" checked={form.datenschutz} onChange={(e) => set("datenschutz", e.target.checked)} />
               <span>

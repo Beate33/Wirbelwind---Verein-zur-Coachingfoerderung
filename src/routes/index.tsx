@@ -305,8 +305,8 @@ function Index() {
               { nr: "1", titel: "Spende", text: "Deine Spende fließt in unseren Förderfonds." },
               {
                 nr: "2",
-                titel: "Anfrage über den Coach",
-                text: "Der angeschlossene Coach stellt die Förderanfrage für die Familie.",
+                titel: "Förderantrag",
+                text: "Du stellst den Antrag als Familie selbst oder gemeinsam mit deinem Coach.",
               },
               {
                 nr: "3",
